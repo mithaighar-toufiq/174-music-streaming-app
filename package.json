@@ -1,0 +1,15 @@
+{
+  "name": "174-music-streaming-app",
+  "version": "1.0.0",
+  "description": "Track catalog, playlists, likes and listening history, backed by a real REST API. Tracks are catalog metadata; the frontend synthesizes audio in the browser.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [],
+  "author": "MITHAIGHAR TOUFIQ",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}

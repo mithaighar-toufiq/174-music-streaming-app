@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>#174 Music Streaming App - Advanced</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="3" width="42" height="42" rx="10" fill="#1d1a14"/><rect x="10" y="20" width="4" height="12" rx="2" fill="#f0a832"/><rect x="17" y="13" width="4" height="26" rx="2" fill="#f5c15c"/><rect x="24" y="18" width="4" height="16" rx="2" fill="#f0a832"/><rect x="31" y="9" width="4" height="30" rx="2" fill="#d98a1f"/><rect x="38" y="22" width="3" height="8" rx="1.5" fill="#f5c15c"/></svg>
+    <div>
+      <h1>Resonance</h1>
+      <p class="sub">#174 | Music Streaming App | <span class="lvl">Advanced</span></p>
+    </div>
+  </div>
+  <div class="head-tools">
+    <label class="searchbox">
+      <span class="sr">Search tracks</span>
+      <input id="searchInput" type="search" placeholder="Search title, artist, album" maxlength="80" autocomplete="off">
+    </label>
+    <label class="genrebox">
+      <span class="sr">Filter by genre</span>
+      <select id="genreSelect"></select>
+    </label>
+  </div>
+  <div class="head-stats">
+    <div><strong id="statTracks">0</strong><span>Tracks</span></div>
+    <div><strong id="statLiked">0</strong><span>Liked</span></div>
+    <div><strong id="statPlaylists">0</strong><span>Playlists</span></div>
+  </div>
+</header>
+
+<div class="strip">Generated demo audio: every track here is a short composition synthesized live in your browser with WebAudio. These are not real songs and no audio files are streamed or downloaded. Artists and albums are fictional. Your likes, playlists and history stay in this browser only.</div>
+
+<main class="layout">
+  <aside class="side">
+    <section class="panel">
+      <h2>Library</h2>
+      <nav class="navlist" id="libraryNav">
+        <button type="button" class="navitem active" data-view="all">All Tracks</button>
+        <button type="button" class="navitem" data-view="liked">Liked Songs</button>
+        <button type="button" class="navitem" data-view="recent">Recently Played</button>
+      </nav>
+    </section>
+    <section class="panel">
+      <div class="panel-head"><h2>Albums</h2></div>
+      <div id="albumList" class="albumlist"></div>
+    </section>
+    <section class="panel">
+      <div class="panel-head"><h2>Your Playlists</h2></div>
+      <form id="playlistForm" class="pl-form">
+        <input id="playlistName" type="text" placeholder="New playlist name" maxlength="40" autocomplete="off">
+        <button type="submit" class="btn primary">Create</button>
+      </form>
+      <p id="playlistMsg" class="msg" role="status"></p>
+      <div id="playlistList" class="playlistlist"></div>
+    </section>
+  </aside>
+
+  <section class="content">
+    <div class="content-head">
+      <div>
+        <h2 id="viewTitle">All Tracks</h2>
+        <p id="viewSub" class="viewsub"></p>
+      </div>
+      <button type="button" id="playViewBtn" class="btn primary">Play this list</button>
+    </div>
+    <div id="trackList" class="tracklist"></div>
+    <p id="emptyState" class="empty" hidden></p>
+  </section>
+</main>
+
+<section id="queuePanel" class="queuepanel" hidden>
+  <div class="queue-head">
+    <h2>Play Queue</h2>
+    <div>
+      <button type="button" id="clearQueueBtn" class="btn small">Clear queue</button>
+      <button type="button" id="closeQueueBtn" class="btn small">Close</button>
+    </div>
+  </div>
+  <div id="queueList" class="queuelist"></div>
+</section>
+
+<footer class="footer">
+  <p>Resonance is an offline demo player. Audio is generated with WebAudio oscillators; nothing leaves your device.</p>
+  <p class="credit">Built by MITHAIGHAR TOUFIQ</p>
+</footer>
+
+<div class="playerbar" id="playerBar">
+  <div class="now">
+    <div id="nowCover" class="nowcover" aria-hidden="true"></div>
+    <div class="nowmeta">
+      <strong id="nowTitle">Nothing playing</strong>
+      <span id="nowArtist">Pick a track to start</span>
+    </div>
+    <div id="eqBars" class="eq" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  </div>
+  <div class="controls">
+    <div class="control-row">
+      <button type="button" id="shuffleBtn" class="iconbtn toggle" title="Shuffle" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h4l8 12h4m0 0-3-3m3 3-3 3M20 6h-4l-2.5 3.75M4 18h4l2.5-3.75M20 6l-3-3m3 3-3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button type="button" id="prevBtn" class="iconbtn" title="Previous track">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M19 6.5v11L9.5 12z" fill="currentColor"/></svg>
+      </button>
+      <button type="button" id="playBtn" class="playbtn" title="Play or pause">
+        <svg id="playIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>
+        <svg id="pauseIcon" viewBox="0 0 24 24" aria-hidden="true" hidden><rect x="6.5" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect x="13.5" y="5" width="4" height="14" rx="1" fill="currentColor"/></svg>
+      </button>
+      <button type="button" id="nextBtn" class="iconbtn" title="Next track">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M5 6.5v11L14.5 12z" fill="currentColor"/></svg>
+      </button>
+      <button type="button" id="repeatBtn" class="iconbtn toggle" title="Repeat mode" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3l3 3-3 3M20 6H8a4 4 0 0 0-4 4v1M7 21l-3-3 3-3M4 18h12a4 4 0 0 0 4-4v-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span id="repeatBadge" class="repeatbadge" hidden>1</span>
+      </button>
+    </div>
+    <div class="seek-row">
+      <span id="timeNow" class="time">0:00</span>
+      <input id="seekSlider" type="range" min="0" max="1000" value="0" aria-label="Seek">
+      <span id="timeTotal" class="time">0:00</span>
+    </div>
+  </div>
+  <div class="player-side">
+    <button type="button" id="queueBtn" class="btn small">Queue</button>
+    <label class="volbox">
+      <span>Volume</span>
+      <input id="volumeSlider" type="range" min="0" max="100" value="80" aria-label="Volume">
+    </label>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
